@@ -1,0 +1,58 @@
+# A simplified Python-like code for smart bathroom automation
+
+class BathroomAutomation:
+    def __init__(self, fan_speed=0, light_brightness=0):
+        self.fan_speed = fan_speed
+        self.light_brightness = light_brightness
+        self.mirror_display = "off"
+
+    def enter_bathroom(self):
+        """Turn on lights and fan when motion is detected."""
+        print("Motion detected. Turning on lights and fan.")
+        self.set_lights(brightness=75)
+        self.set_fan(speed=3)
+        self.set_mirror_display("on")
+
+    def leave_bathroom(self):
+        """Turn off lights and fan after a delay when no motion is detected."""
+        print("No motion detected. Turning off systems in 30 seconds.")
+        # This part would involve a timer function in a real system
+        self.set_lights(brightness=0)
+        self.set_fan(speed=0)
+        self.set_mirror_display("off")
+
+    def set_lights(self, brightness):
+        """Control the brightness of the smart lights."""
+        if 0 <= brightness <= 100:
+            self.light_brightness = brightness
+            print(f"Lights set to {self.light_brightness}% brightness.")
+        else:
+            print("Invalid brightness value. Must be between 0 and 100.")
+
+    def set_fan(self, speed):
+        """Control the speed of the exhaust fan."""
+        if speed in [0, 1, 2, 3]:
+            self.fan_speed = speed
+            print(f"Fan speed set to level {self.fan_speed}.")
+        else:
+            print("Invalid fan speed. Must be 0, 1, 2, or 3.")
+
+    def set_mirror_display(self, state):
+        """Turn the smart mirror display on or off."""
+        if state in ["on", "off"]:
+            self.mirror_display = state
+            print(f"Mirror display turned {self.mirror_display}.")
+        else:
+            print("Invalid mirror display state. Must be 'on' or 'off'.")
+
+# Example usage of the class
+if __name__ == "__main__":
+    smart_bathroom = BathroomAutomation()
+
+    # Simulate someone entering the bathroom
+    print("--- User enters the bathroom ---")
+    smart_bathroom.enter_bathroom()
+
+    # Simulate someone leaving the bathroom
+    print("\n--- User leaves the bathroom ---")
+    smart_bathroom.leave_bathroom()
